@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurora — Animated Landing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">Aurora</div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="ambient-bg"></div>
+      <div class="particle-container" id="particleContainer"></div>
+      <div class="hero-inner">
+        <h1 class="title glitch" data-text="Beautiful, fast, animated websites">
+          <span class="title-main">Beautiful, fast, animated websites</span>
+          <span class="glitch-layer" aria-hidden="true">Beautiful, fast, animated websites</span>
+          <span class="glitch-layer alt" aria-hidden="true">Beautiful, fast, animated websites</span>
+        </h1>
+        <p class="subtitle"><span id="typed"></span><span class="cursor">|</span></p>
+        <div class="cta">
+          <button class="btn primary" id="exploreBtn" onclick="openExploreOverlay()">Explore</button>
+          <a class="btn" href="#features">Learn more</a>
+        </div>
+      </div>
+
+      <div class="blobs" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="blob-morph"></div>
+      </div>
+    </section>
+
+    <section id="features" class="section reveal">
+      <h2>Features</h2>
+      <div class="cards">
+        <article class="card" data-feature="fluid">
+          <span class="card-icon">⚡</span>
+          <h3>Fluid animations</h3>
+          <p>Smooth CSS and SVG-driven motion for delightful experiences.</p>
+        </article>
+        <article class="card" data-feature="lightweight">
+          <span class="card-icon">📦</span>
+          <h3>Lightweight</h3>
+          <p>No frameworks required — tiny CSS and JS, ready to adapt.</p>
+        </article>
+        <article class="card" data-feature="responsive">
+          <span class="card-icon">📱</span>
+          <h3>Responsive</h3>
+          <p>Looks great on mobile, tablet, and desktop.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="stats reveal">
+      <div class="stat-item">
+        <h3 class="stat-number" data-target="98">0</h3>
+        <p>Performance Score</p>
+      </div>
+      <div class="stat-item">
+        <h3 class="stat-number" data-target="500">0</h3>
+        <p>Lines of Code</p>
+      </div>
+      <div class="stat-item">
+        <h3 class="stat-number" data-target="12">0</h3>
+        <p>Animations</p>
+      </div>
+      <div class="stat-item">
+        <h3 class="stat-number" data-target="100">0</h3>
+        <p>Mobile Friendly</p>
+      </div>
+    </section>
+
+    <section id="about" class="section reveal">
+      <h2>About</h2>
+      <p>This demo showcases animated backgrounds, parallax blobs, a typing headline, and scroll reveal effects — a compact starting point for modern landing pages.</p>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <h2>Contact</h2>
+      <p>Want this theme customized? Open <strong>styles.css</strong> and <strong>script.js</strong> to tweak colors and motion.</p>
+    </section>
+  </main>
+
+  <div class="explore-overlay" id="exploreOverlay" aria-hidden="true">
+    <div class="explore-backdrop"></div>
+    <div class="explore-panel">
+      <button class="close-overlay" id="closeOverlay">Back</button>
+      <div class="explore-header">
+        <span class="explore-badge">new site</span>
+        <h2>Aurora Nova</h2>
+        <p>Experience a new animated realm — faster, cooler, and fully alive.</p>
+      </div>
+      <div class="explore-grid">
+        <article class="explore-card" data-feature="hacker">
+          <h3>Hacker-proof motion</h3>
+          <p>Dynamic 3D hover, rotating gradients, and liquid geometry move together.</p>
+        </article>
+        <article class="explore-card" data-feature="neon">
+          <h3>Neon codex</h3>
+          <p>Cyber shimmer, text glitching, waves, and particle bursts in one screen.</p>
+        </article>
+        <article class="explore-card" data-feature="quantum">
+          <h3>Quantum UI</h3>
+          <p>Animated cards, backlight flares, and immersive depth transform the interface.</p>
+        </article>
+      </div>
+      <div class="explore-footer">
+        <span class="pulse-dot"></span>
+        <span>Tap Back or click outside to return.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-overlay" id="codeModal" aria-hidden="true">
+    <div class="code-backdrop"></div>
+    <div class="code-panel">
+      <button class="close-overlay" id="closeCode">Close</button>
+      <div class="code-header">
+        <div>
+          <span class="code-badge">Code Lab</span>
+          <h2 id="codeTitle">Feature code demo</h2>
+          <p id="codeDescription">Edit the active tab and click Run to refresh the preview. Only the languages used by this demo appear here.</p>
+        </div>
+        <div class="code-actions">
+          <button class="run-code" id="runCode">Run</button>
+          <button class="reset-code" id="resetCode" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="code-controls">
+        <button class="code-tab active" data-tab="html">HTML</button>
+        <button class="code-tab" data-tab="css">CSS</button>
+        <button class="code-tab" data-tab="js">JS</button>
+      </div>
+      <div class="code-body">
+        <textarea id="codeEditor" spellcheck="false"></textarea>
+        <div class="code-preview">
+          <div class="preview-label">Live Preview</div>
+          <iframe id="codePreview" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>Made by ✨ — Aadesh</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
